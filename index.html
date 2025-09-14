@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <title>Weather Now • Frontend Mentor</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header container">
+      <div class="brand">
+        <img src="./assets/images/logo.svg" alt="Weather Now logo" />
+        <span class="brand-name">Weather Now</span>
+      </div>
+
+      <div class="units">
+        <button id="units-button" class="units__button" aria-haspopup="true" aria-expanded="false">
+          <img src="./assets/images/icon-units.svg" alt="" aria-hidden="true" />
+          <span>Units</span>
+          <img class="chev" src="./assets/images/icon-dropdown.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <div id="units-menu" class="menu" role="menu" aria-label="Units menu">
+          <div class="menu__section">
+            <div class="menu__title">Quick switch</div>
+            <button class="menu__item" data-action="system" data-value="metric">Metric</button>
+            <button class="menu__item" data-action="system" data-value="imperial">Imperial</button>
+          </div>
+          <div class="menu__section">
+            <div class="menu__title">Temperature</div>
+            <button class="menu__item" data-action="temp" data-value="c">Celsius (°C)</button>
+            <button class="menu__item" data-action="temp" data-value="f">Fahrenheit (°F)</button>
+          </div>
+          <div class="menu__section">
+            <div class="menu__title">Wind</div>
+            <button class="menu__item" data-action="wind" data-value="kmh">km/h</button>
+            <button class="menu__item" data-action="wind" data-value="mph">mph</button>
+          </div>
+          <div class="menu__section">
+            <div class="menu__title">Precipitation</div>
+            <button class="menu__item" data-action="precip" data-value="mm">Millimeters (mm)</button>
+            <button class="menu__item" data-action="precip" data-value="inch">Inches (in)</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main">
+      <h1 class="page-title">How’s the sky looking today?</h1>
+
+      <form id="search-form" class="search" autocomplete="off">
+        <label class="visually-hidden" for="search-input">Search for a place</label>
+        <div class="search__field">
+          <img src="./assets/images/icon-search.svg" alt="" aria-hidden="true" />
+          <input
+            id="search-input"
+            name="q"
+            type="text"
+            placeholder="Search for a place..."
+            required
+          />
+        </div>
+        <button id="search-button" class="btn" type="submit">
+          <span class="btn__label">Search</span>
+          <img class="btn__spinner" src="./assets/images/icon-loading.svg" alt="" />
+        </button>
+      </form>
+
+      <section class="layout">
+        <div class="today-card" id="today-card" aria-live="polite">
+          <div class="today-card__top">
+            <div class="place">
+              <div id="place-name" class="place__name">—</div>
+              <div id="place-date" class="place__date">—</div>
+            </div>
+            <div class="temp">
+              <img id="today-icon" src="./assets/images/icon-sunny.webp" alt="Weather icon" />
+              <div id="today-temp" class="temp__value">—</div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat__label">Feels Like</div>
+              <div id="stat-feels" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Humidity</div>
+              <div id="stat-humidity" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Wind</div>
+              <div id="stat-wind" class="stat__value">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Precipitation</div>
+              <div id="stat-precip" class="stat__value">—</div>
+            </div>
+          </div>
+
+          <div class="daily">
+            <div class="section-title">Daily forecast</div>
+            <ul id="daily-list" class="daily__list" aria-label="7-day forecast">
+              <!-- JS renders 7 items here -->
+            </ul>
+          </div>
+        </div>
+
+        <aside class="hourly">
+          <div class="hourly__header">
+            <div class="section-title">Hourly forecast</div>
+            <label class="select">
+              <select id="hourly-day-select" aria-label="Select day for hourly forecast">
+                <option value="0">Today</option>
+                <option value="1">Tomorrow</option>
+                <option value="2">+2 days</option>
+                <option value="3">+3 days</option>
+                <option value="4">+4 days</option>
+                <option value="5">+5 days</option>
+                <option value="6">+6 days</option>
+              </select>
+              <img src="./assets/images/icon-dropdown.svg" alt="" aria-hidden="true" />
+            </label>
+          </div>
+          <ul id="hourly-list" class="hourly__list" aria-live="polite">
+            <!-- JS renders hourly items here -->
+          </ul>
+        </aside>
+      </section>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="container footer">
+      <p class="attribution">
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noreferrer">Frontend Mentor</a>.
+        Coded by <a href="#">ThatBoyTweek</a>.
+      </p>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
